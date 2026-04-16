@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chim Cảnh Son Vú - Hội tụ tiếng hét tinh khôi </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); }
+        .bird-card { transition: all 0.3s; border: 1px solid #e0e0e0; }
+        .bird-card img { height: 320px; }
+        .bird-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .btn-add { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .btn-add:hover { transform: scale(1.05); }
+        .cart-item { border-bottom: 1px solid #f0f0f0; padding: 12px 0; }
+        .cart-item:last-child { border-bottom: none; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 50; }
+        .modal.active { display: flex; align-items: center; justify-content: center; }
+        .modal.active { display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+
+    <header class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white py-8 shadow-xl sticky top-0 z-30">
+        <div class="container mx-auto px-4 flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold">🐦 Chim Cảnh Son Vú </h1>
+                <p class="text-emerald-100 text-sm">Hội tụ tiếng hét tinh khôi</p>
+            </div>
+            <button onclick="toggleCart()" class="relative bg-white text-emerald-600 px-6 py-2 rounded-full font-bold hover:bg-emerald-100 transition flex items-center gap-2">
+                🛒 <span id="cartCount" class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="bird-card bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+                <img src="https://images.unsplash.com/photo-1555169062-013468b47731?auto=format&fit=crop&w=500&q=80" alt="Chim Chào Mào" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-800">Chào Mào Trung Mang</h3>
+                    <p class="text-gray-500 text-sm mt-2">Giọng hót luyến láy, nết chơi bền bỉ, mào lân cực đẹp.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-emerald-600 font-bold text-xl">1.200.000đ</span>
+                        <button onclick="addToCart(1)" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm">Đặt Mua</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bird-card bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhUSEhIVFRUXGBUSEBUVFRUXFRUVFRUXFxUVFxUYHSggGBomHRUVIjEhJSkrLi4uFx8zODMsNygtLisBCgoKDg0OGxAQGy0lHyUtLS0vLi0tLS0tLy0tLS0tLS0tLS0tLS0tLS0vLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAOEA4QMBIgACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAADAAIEBQYBB//EAD0QAAIBAgQDBgMFBgYDAQAAAAECAAMRBBIhMQVBUQYTImFxgTKRoUJSscHRBxQjYuHwFTNygpLxVKKyNP/EABoBAAIDAQEAAAAAAAAAAAAAAAIDAAEEBQb/xAArEQACAgICAgEDAwQDAAAAAAAAAQIRAyESMQRBEyJRcQUUYTNCkbEy0fD/2gAMAwEAAhEDEQA/AIwnHqRjNGmZ06RT2Q8QZW4gy2qpK3E05LsqiGRI9VodzAusBsuJFquZGNOSaog1loIjskZmk1lgHpwi6BF40tOlY0iEQdROsssMLyHgqNzLfD0bQJMiRLwsJiKAqKUbY/3ePp0+cIgib2WWv7MUajWekTv4qbHzB+sN2jKpjMRSdrA2emCNLMoYEfX5TvZdCK4YbAa/MW/OD/a7RNLEYaqNRUpFCf5qZ0+j/Sa8MrTGf2ooK9EiNp0yJI4XV75cpADDY+XnJNXD5TYzPmxcNroXxOYcQlURiaQpN4mPZbRDcxyLCmlC0qUOUqFqNippJdOlHUqUkBYcNkcaBWtO5o5lg5JrYUTt52NvOwdFkMGLPAPVgTVhyYuJJqmVuJMkPXkcjNLT9kZDSnG1VtJxpWEjV0inK2HFFPW3gVqayRjRaVjNaOitE6ZYBpxjItOpCZ4VF2cMVOnmM6q3MtcFhZUpUiqCYDCyzWhD4TDyX3UzOdsbx0RVXSJFjzHosgBM4fxBsORUXYHxjTVdra+ZEv8A9oOD/fsDSqLcPTbMhHwklQCCOhmYdLqRvpt18pv8Nepw8qQlit0Cg3GWzWbqdDtH420hsNxo8SwVZlOxvsRz+U02Eq94vnbT25QXGsGyn94ogZl+MW3HX1gMA9k75qgDEgqNLHr7iPxzjONMBomkR9MxB+8GbTN9oDn5iMEz/E4SpgSZNWnCrTgqDSQIrKHAekOBALDqYeEGY1lkV5JcwNQS8uio7BXincsURyGcSmeR3aTqiSBXXWNcrE1SOAkmTKFORaS2mq7KcG79szaU1Iz/AMx+6D+PlDUHJ8YgLshcN4FWxJIpLoPiY6KD0v18ppsL+zZSv8Wub317sC1ugLbnz+k1dEKqhKYCqNgosB7Q61pth4cI97Y3kZdP2X4C4NQ1n6qagCn1KqD9YfE/s24XbTDWtr/mVdfI+LUTSrWj88csMV6KatUeY8U/Z5g6l+6zUG5FTmW/mjakehExfFOwmMo3Kp3y/epan3pnxD2vPZuKplNwJCGInLyuWKbRxsmbP482rtfyeKYTCEGxBBG4IsR6iX+Dw89Ax3DcPiDmqJ4ts4Nmt0J5+8FT7N0BqC58iR+kRLLyNeD9SxS1JNMzVGladqCawcKpD7GnmT+sHV4NSPK3TKTf6ylB9mz93D7GLqDWPpiXeM7ONvTcN/K2h+ex+kqnoshyspU9DGFxnGXRwTafs/xKtTakT8DNpfk230MyKppLTsjV7vFf6xY/7Tt8iflGQG43TIOLo93UemfssV+R0+kxnaThz0mNVBemTdgPsE72HSem9u8HkxAqD4aihr/zDQ/lM+ACCDYg6ERfJ452gv4MpwrHBbEHXkd7joZpGyVFDpoftL+YmW4xwv8Ad6gdQe5Y6gfYJ/KafhvBawK9yGqDckWsARfUEzdHJDJHYDgx1ISUsZiEyuVOjc1Oh+U6pmPPFouGmGWPUwax8rADkE5goUiLu/Flsb7HSaZ4Jz6Bi6AxSV+5Hr9Iov8AZZBvNFPVWV9cSfXeVtRrmZ4i5BuH4ZqtRaa7sQo6ep8gLn2nq/D6CUaS0qey7nmxO7HzM8twOIrUj3mHp944B8N7XX7VvO15aYD9odDNkfNTOgs4tY89eU6vhuKV+zNPkt+j0Ck9jCPiZR4LjNGoPDUVha9wQRKzj3aNKdNzTIcqLtbW17nf2jskqDjK+jX0sT5w372DsZ5t2c42+JBZXYkEZ0ZMpGa+xvY2t/7CaalUqb2+ekkG26Ctlnj6t1MpVr9ZKGIJ0Mq8UbP+ExfqMKSkYfPhpSJ6VYVa2tr+krqbyTTbnOO3ZzIQtk8VP6wquNL+kiU3vytHVP8ArX9Zpxs60I6DMVsdPSCxGHp1FCuLjkeY9DCqgy6/OcDDp85oeyca2jO8Q4c1FrHVTqrdR+sq8YxQZwbFfEDtt5zZVwXATulcbm75T7afnM5xvh5VWWzAMrAZrdNrjQwemacWW3T7NNxbEpiOGiroxXIfDZipOmpGw11mKUy7/ZXhy+HrI2q1EKrYbFORPM6iUOIbIGJ+zf6S88dqjW37C16K1FKsLgixlbS49VwlbuldhdFCsRoSL6x/ZutXxNRkKhF1YO1rAAbW3vLfH8OFMhmW5t4WYC/UiFiwSi9sJSpWZ5+IVKlTvKhLMToxBtYbTW4ml3eQvTBVlBBF7ddCJW4HFUs9qlgh8OnxAkXBA5iQcb2he3clvAhJpsN/SbOK6Ytuy5cKL5LFdx1AnSqlQToTtY/jMmOKsSAGt5/jDjieqgG7Xtl/OHHhHpAbLrEoKFUeLNcZiVOw6esj1uMMoPUm4Y6/WRsZgGazF1XQnKNT6aQOFwD3DFRYbBiTr1lPIokpEn/Fav3vrFJOat1pf8IoP7iH3LorMVUkWnqY6ubmEw9OczpAPbLThjZNefKC4nw/D1mLNRUEm7WAAY+YtruekdTBtp/e0bVqEaTO8soytM9r4PgYM3iQU43oZgOx2ArgMFdDqrBXI1HlrNBguyOGoi1M1F5nxgn5kSg4Dx/DioabsKbA7k6NffXa82VXieHRQWr0x0OdZ6HDhU8alZ4vycbxZ5Qi9JncBg6VEWQW5nQc/IW1klqgMoMX2pwa6GuDY28IJv8AIbecr8R21wi6KzH0U2+ceoqHQMf5NYwEpsfUBbTW0zVHtfUxFVadJSF3Zja4Ev0M5/6hJ/HoyefL6Eg9JSZJptYiRkbzhSCbWPOcSO2ZMGIsBoL7x2frvyEHROUXOu3zjK2Kt8dhyAF7/Sa4ROhVLZIqkjzO41je/qW2+X9ZV43jBCkrTZso8hYc9OZ0ldQ4zXFjVQVaZuQ1JgDbW3gYanl8Q5xr12Lk4vokv2hq/wDh1W5EZqY/OVVbtaWfuzh3pi/jDlKnsUVrj1F/SXGL43QWwBdQxF3ZDZT0b7vrtJdfDJUWz+MEHI2512Kt02hRUOpARlFP6i67BYrD0KIp5gAWYqT1bkb6g+szPGcAtOvVSo2XxqaYy5sysd78t5SYJXw1QJUGl/A4F6bW6H7LjpYc5pe0xL4eniGplSSaLA8zuGB6aGOwtN1L0dCMuSBDh1HxKG1UFg6i2dQbGUmP4tUqIVXPUYeFCR4Qtusj0MO7HNUY+QB5dCZNAg5PISlUQ/RQUuFVWYM5C21Fjf6TtTgQY61G89pfwbrETyyKRR0Oz6g61GI5CXeB4fTXUKL9TqZ1RJFKXjm5dsqeg+QDYQTQ14F4+atC0xt4oy8Uz8Q7KUU4dBHWiJipFxRIwo/Q+8ZxzDuqXUXJHhBNr/30g6VW14TE8QzJka5t8B6eR8oCw3NS9HTxfqmTFgeGLr7M86r8NrqSWU8yTcc/eCo17WE1mPfSZrF4Wzfh7zq45vo5XYOpUnEuTYam9gBub7WEm4DgoqEeMgc9NZtuC8Eo0bMq3bkzG59uk2RxyltkURnY7g7UVZ6gszaBeYHn85padC50941babn8vePbF7ACwi/LUXi4hTw8o7JH7tYb7/jArfY9dYBsdY5euoh01PrOFHFJPoXHC/SLCgdNdt/0lXXxYdycpK2ym1tN9d9oTjTnuWVTZjbyvYgkeh295nqGIJ+EBdLMCd/unT3muC+PYjyri1Eu2ZTtoNtSb+8rK9JkZcjWV3yOtrrdr2byNxy3vHUiSbH1hsXSzJ4TqCHFx9pSCPqIjJnV7Mii+0V2FrPRZqWIvUpsT3dS1yCfsMOY6fKWvDFyp/Ca9InMoGwPOwPw68pzHotWmw1GZTbqGI09CD+EgcDx2gY6AnJXA0AcfbA5X0+Y6Qeaq/ZbbabaLasAQQdVOpB8j9Nect61Q1OHlR4lR1JzashB281IYEH1B1FzS1KliOlyJcdncMWGIVST/BeyD7RBFvylY8j58fuP8adTSM3ETEwINiLdQd41jLitnQkPE7aNQx4hTKj2MCwyTlo8CTC9l5EOBgXMKYB5u9CDkUbeKLouypatGNWlccRE1aZnEYmTUq7xFpFoGHMbBUURcaNJXMgOh9pZ4k6SBUENOmQl8OuDL0cQtYf3/f6TMG4Gh5Wg/wB4a+tzN8PJfEYkbOjxm/tJAr31Jt+l/pvM1w9r8vT+su6Cl9DtJLJyWx0YksZcwbfUA+nkev6y3w1TqLC3hN/p5GZTK6Pr8P2T+UuMNjlPh+fl6RP0sbTXZYcXoA021+zcctZlTWVVBJ3sqnzJsJpuI1v4LNvYX9ucwuGpKb6aan+/nM3k0qOT59ckzVcMJY2PITWYPBrba/UTFdnWPwm+ZQobz8wfYzZ4Otoo5/jPMedOSlSL8SK9hTglXQL5+cx3EcA1CqXC/wAJ9HtyNzZre5+c3RqXHnKvjlItRfKPFuB1trM3jeTKE9+zXmxRlGjKHFLlIOmW1z68/TWajsljhSxSFj4X/ht/u2P/ACAmXyghr6gj6G0eaxUqtmFgnd1NwfI21B230najL60162cWDqVoue1eBNHE1F5E519GlM03nEuMYOqUXFJ4yilHGgIOpGcbEecy2Ow2H71qaVGA0sxsygMbLcixnT+JuVxOw1orFhRG1KBXW6sLkXUgjT6jcbxyxWVUVHsIIQCCEMIGLsOYmEj1JJeR6k3rozArRTsUohibR9KF7ucRNZnsMPSELmnEEHVMtMsBXeRlFzH1TDYWnCbpFh6WEzC3y9ZXFdbEbb+s02DpR2N4Qj3fZrctj6iDjzU6YxaRTYI8r2/MAy7wlRhaZq5RrHcGWlDE6r90g3tyPL8TNqsZCae0X+JqDJ57+s5hrMNhK1ql7bab+cmUWtrcdR5w1jDeUtsRpSOmmoPodDMjRo5XK9Dp59Jf8T4nloEkHcL8/wDqZ3C4zMwJ0zf3aYfPpRSXZzvLak0XqJl8YJ8O/nc7S+pV7eK+1tZSYSpcBR6nzMuAwsFt6zzWd8uysWi2Sr57wpe41lQ5IsVPO/6wq1yRrprp6TC8f2NayaKXtHhu5Cup0aplbTkQbD/kRIVTEVqZRQVKFVBDLc5lFjZgQQdpf49kYKKgupYb8iNVPzAkHFYMkNsbEkrfxWNvFbe3nOr4uaklJX2c3PUX9KCPSzp3gB8PhJ5ZTqB6gkynx3DhUtZihBButtbdQZqOzdAnDVr/AAlxTbYalbqdfO0pWE7Em01JezpRfKCf8DeE4lsLUzrTWoGGWoGIBYbjQ+En5S4wuMwFanVFOnUSuT4UqHLlv9zWx1lNBYjDJUFmF+h2IPUEagxiyv8Au2CpFtV4PiaS3qoOmZDmW1hv0MCsl8P45XpqE7wsLW8epta28hiLuLlaCnVD2MjOYcwDTSnozg4p2KQhmqiQVMayRidJHWIj0GGvAVjHF5HqvLIDtcyzwNKQMMtzLzBU4ORhxJtBQBc7DeSK9cBNLWI8ROh1F8qjrqLnlM/xfiy6UkIOZlV9eV9VH6yH2o4mFbInmNT5nMQRtsbesd4+KvrkVkd6LKhw5qtSyC/3ydgP16S7xfABSRSSATaw0DNsNutyNpH4dilweE7wkscneW0BLMBYanpb5QHCKlKsQ1dzVZtQTzuxzFANepsBoBy2m15OIvBiajVkuj2fdt3H46SWvBMnMmanC8OUIAtdWKgfGMrZTfLcj8+koeLY5qTogUEZiKhBBCi9r2Hn+EH55XpGWcPIjN1tEfjeDAwNbS5C5x6qQ1/pPPcJWAt/Kub8B+c9L43WDYeol/iUoD5sLH8Z5GAUqZD0CH0zD8hOe5PLbYN8lvs3PDHbLfnoPe1z+MtFqEjN9B5GZ/BYyyknqfxljgcWGpq1+Wb56/nOPlh26JFtF29QjQ9QB7mwj3fYddvzkTGYgBQ3QqfkwMHxXEZVRhyYe4IIMx/HbQx5KWybjQDTPlvIONRSb02FwbFSQGBG9r7j0ixWLC3+0rG1l+8N9eUhUqo73RSQwY3a1wbja3ofnNviYJU2xHH5MiQfgxxCY1FplWpVLd7TfVc3wh7dZIxSZWZejMp9jI/CML3WNTE5zuAV5WvL/tUmH7/OlSxq+Mpb7QFvD62E69c4KvR2EqjSKAxCdaNAlehF7DLDLALDLFxWxj6HGAaHkdpqj0JZyKKKWUZzEbyM0lVoB0iIhkZ2gGMNUEYi6xnosmYJJe4VJW4KnLrDrM2RjIo834uj0arIRlsxKjkQTdWE4ajYgbr1sNDfeejY7h1Ktbvaavba41HvO0eHUVBVaSBTqRlFiY9eUq2ivj2Zepi6n7qqsneAKKRyXdVsLAt7chpJHZ3hdcq7061mAsFYG9iblQw1F9fnymoVQBYAADYAWA9hAVWsbjQ9Za8q9SRHGuiqxHEsVQbu6tNjfKzZWzA5QfCxW5Fhb+9JcYDHLiitWjZBYhrk3GQ+JrW00F9N7ytxD3vfW+9+d97ypxdOspBw4sLZGUZQAOVr6WH5CNx5L2Csm6ZpuLhnUNfIoJABBa5HMlb295Q47gFRzmp5W2IyEm/PmBf2jML2lrUDkqo173u1iNbaBr63tN1wjtVTrVMrVEpqcoVSAuUhbkljve9pXCNk/b43tHnXEsPUpAqykHoeV+RjeG4+1HIxClfCbn1tPbeIdnMNilyZhmGoZSCRm5MOn6TyPtp2YqYSoqsAb3ahUGqMBa4J6HQEctDM7wp/S+vuIyePx16JxxoqUdxbS53GkE/GlZe7UXZbWudbAaHLzlNh6KuNBkzCy2++PiRrbN06/KTKCZjqoWqmu2jDqB+IiV4kF3+TDLTdkqjSNgQQCdbi+vkb899JPwFcob8xoRpqjaMPkTIatfVdD9tDqPX084XCOM3iBXodx/SHHRUZU7LV6mUFrA2ubHY21j3xVSqlJ6igAi6HmAdQpHlc6+cFUYZSdxa/tbWdpYle4ooxBe6uhvchCgupPrY284zBuMkdu7R0iMEII0wRLOwyQAhUkii2EgXEOIKpHroWwU7O2ihFGa3nGESxxiLGEGss7hk1jsSITBrDb0Wi0waSzpCQ8MsnLMkxqHxTkUEsa5kHEPJNZpX12hwQubAVmhKAgG1Ml0RNHozrskIt9DEuATO72BLgBhYWNtjHUhJEptjEXHDuPPRpd2qKDayuNGAF7A/eF/SM4jxp8RTNKqqMpv8AZ1FxqQdwbi+h9pVGPWVCTYycnVGWxGGFCoUa5R7G43uPhYfzDbzFugknIWIBNqg8VNxtUHJh59Rz+kusbg1qrlb1BG4Mz7UzSvTqXKA3Vh8SE7Mvl5fLzkm07Rhy4r2SDUD2zeF/kCeoPKOpMwbxAMOo0I9Rz9px6YcANYk/Cw+GoOoPJvL/AKkXJUpGxN05Ei5XyPMQbU+tP7f9GdR9dMsavEVWr3TG6Mosfuk3B9pJxFNKa0aALM4HeZrbahcjMPICUXHcM2Va6n4d/MEzQ8LxIqUkb+UA+ojtQja/B08ErhRLjSI8CcIiQhkIsHCrLx9lTCrB1I5Y148AZFFFLKMyFiMKwg3mdBkZxJOFSCVbmTsNTlyegkifhhJgkagskzOxqFGsY6BqtKIyPWaQnMkVTI6iOgjNNnEXWS6awdNZIQRjZSQSmIWDpx8GQaOwiwV4RTKxlzHiQeKYcuhVdD+NuUnQbSTdMuMU1sx9Osaen2b/AMRGFx626+msmVq70zYqwW+UH46ZvqCG0IBBBHkZY8U4cHBZbBra9DbrB9l8eCBSaxsAoB1BQnwH/aSVPkydJFJcXKrMfkp41yq0Nw1BmbK1LKBYnXT5WEtcPQVBZRYXv7y0x1IZbgfDYafdO3ykARay80q0hvhzjkxcl37HCIzsUY+jTQwwixhj1g43sqaHicqTojXmgUMvOzkUIhn2g2EfedAiBiQqVOT6FOAppJtGLkw0GRY+dnIsI4xkWs0NUaRnMJICTAVIqazrCEVdI2Ih9iUQogxCCEWESOJjROMYMgoiBhkkdYdYWPok2FEGxhOUj4msEUu2wBJ9ovJthw6KjtPjQlJkvqRsDqb7CVH+GVaNJKhPi5j7uYfCfUfWM4JhzisSarElV8RvtmJ8KjyE2NakHUq2xFjGSl8dR/yRx5rY/gXFu+RC2/8Ak1h0fdT7jX3hqtMqSDymUwobD1HVicrDKx8xrTqe01aV+9ph/tL4ag6Eb/X6EQfhXFuJy8Lfj+Rwf/GXX5/9r/A2dvG3nLxVnXOwiQcekuHZUuggjXjhE01paEewVp2dilksoaaR+SFp2ENkmdj6BLtHo0ay2nItgk5HjmMiUmhi8GgrGOYEwjmMAhi2NVYQzqiJ4xAsYsfOLHy12R9DoNjHvBXgzJEesPTECkkoIUOiS7HHaZftjizlFJedmf05CaLGVsiM29gSB1PISP8A4TloK9TxVarKz9Ao1AHlLivq5P0NjG1RG7P4HuaIH2m8Tep5fKWU5OzNJuTthojY3DZx5kZTpyP9ZA4FimpPkqbn+FVF92A/hP8A7luvqBLiVnGsHmXOu4Fm/wBO9/UHWaPHy8Jb6MnmeP8ALDXaLeotjb5HqIyRuE4zvqVz8a3Deo+L22YeR8pIleTh+OeuntfgLxczy47l2tP8joRIIQqRUOx8gonGiE601J6EtDIoopLIUiyZS2iiiZDkMqwYiiiwWdSGE5FIUcecEUUhQ8TjRRRqKYhHTsUkeymceDEUUkyRC05JWKKXDotlZ2m//NU9vxEXD+X+lfwiih/2MZAnRRRTGGdnG2PofwiikRCr7M/5lT1X/wCHlrFFOh5n9PH+H/s53hf1Mv5X+johUiimKHZvYSdMUU0IUMiiillH/9k=" alt="Vẹt Ngực Hồng" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-800">Vẹt Ngực Hồng</h3>
+                    <p class="text-gray-500 text-sm mt-2">Thông minh, có khả năng tập nói, màu sắc sặc sỡ.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-emerald-600 font-bold text-xl">850.000đ</span>
+                        <button onclick="addToCart(2)" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm">Đặt Mua</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bird-card bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+                <img src="https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=500&q=80" alt="Sáo Nâu" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-800">Sáo Nâu Thuần</h3>
+                    <p class="text-gray-500 text-sm mt-2">Dạn người, hót nhiều giọng, dễ chăm sóc cho người mới.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-emerald-600 font-bold text-xl">450.000đ</span>
+                        <button onclick="addToCart(3)" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm">Đặt Mua</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bird-card bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+                <img src="https://images.unsplash.com/photo-1551085254-e96b210db58a?auto=format&fit=crop&w=500&q=80" alt="Sơn Ca" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-800">Sơn Ca Bãi</h3>
+                    <p class="text-gray-500 text-sm mt-2">Hót thăng thiên đặc trưng, giọng trong trẻo cao vút.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-emerald-600 font-bold text-xl">2.500.000đ</span>
+                        <button onclick="addToCart(4)" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm">Đặt Mua</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bird-card bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+                <img src="data:image/jpeg;base64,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" alt="Khướu Bạc Má" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-800">Khướu Bạc Má</h3>
+                    <p class="text-gray-500 text-sm mt-2">Hót múa cực hay, xòe đuôi đẹp, chim đã vào cám ổn định.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-emerald-600 font-bold text-xl">1.800.000đ</span>
+                        <button onclick="addToCart(5)" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm">Đặt Mua</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bird-card bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJYeNP-3ZbDdTr306Abh-cbDkVO_O3vEgoHfZEJXINEfcM8cUR-dQBQruTkRj5PKhJj6YgX2uDETx9Rnbi5NgZuJG_OfmzFMFNrySkZSDbUpOMQZtWixTxqPni7hATtNyzii-Fi2rcPrI/s400/cach+cluyen+hoa+mi.jpg" alt="Họa Mi" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-gray-800">Họa Mi Chiến</h3>
+                    <p class="text-gray-500 text-sm mt-2">Mắt kẻ chỉ, chân vàng, giọng hót vang dội núi rừng.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-emerald-600 font-bold text-xl">3.200.000đ</span>
+                        <button onclick="addToCart(6)" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm">Đặt Mua</button>
+                    </div>
+                </div>
+            </div>
+
+    <!-- Giỏ hàng sidebar -->
+    <aside id="cartSidebar" class="fixed right-0 top-0 w-96 h-screen bg-white shadow-2xl transform translate-x-full transition-transform z-40">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <h2 class="text-2xl font-bold text-gray-800">🛒 Giỏ Hàng</h2>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+            </div>
+
+            <div id="cartItems" class="flex-1 overflow-y-auto mb-6">
+                <div class="text-center text-gray-400 py-8">Giỏ hàng trống</div>
+            </div>
+
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-bold">Tổng cộng:</span>
+                    <span id="totalPrice" class="text-2xl font-bold text-emerald-600">0₫</span>
+                </div>
+                <button onclick="goToCheckout()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold py-3 rounded-lg hover:shadow-lg transition">
+                    ✓ Đặt Hàng
+                </button>
+                <div id="googleFormContainer" class="hidden mt-6 p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                    <div class="flex items-start justify-between gap-4 mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">📝 Điền Thông Tin Đặt Hàng</h3>
+                            <p class="text-sm text-gray-600">Sau khi nhấn "Đặt Hàng", phiếu đặt hàng của bạn sẽ hiện bên dưới. Bạn có thể mở form Google để hoàn tất.</p>
+                        </div>
+                        <button onclick="hideGoogleForm()" class="text-gray-500 hover:text-gray-800 text-2xl leading-none">×</button>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+                        <div class="text-sm text-gray-700">Google Form của bạn đã được liên kết.</div>
+                        <button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdYkVrh01wGftkLIrIsSGbPvGytle24-lY0ElwuxHWb8Dy-lg/viewform', '_blank')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg font-bold">Mở Google Form</button>
+                    </div>
+                    <div id="googleFormSummary" class="text-sm text-gray-700 mb-4"></div>
+                    <iframe id="googleFormFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSdYkVrh01wGftkLIrIsSGbPvGytle24-lY0ElwuxHWb8Dy-lg/viewform?embedded=true" class="w-full h-96 rounded-xl border border-slate-200"></iframe>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+
+    <footer class="bg-gradient-to-r from-gray-800 to-gray-900 text-gray-400 py-10 text-center mt-12">
+        <p>&copy; 2026 Shop Chim - Bán Chim Cảnh Chất Lượng Cao 🐦</p>
+        <p class="text-xs mt-2">📞 Hotline: 0123 456 789 | 📧 contact@shopchim.vn</p>
+    </footer>
+
+
+    <script>
+        const products = [
+            { id: 1, name: "Chào Mào Trung Mang", price: 1200000, desc: "Giọng hót luyến láy, nét chơi bền bỉ", img: "https://images.unsplash.com/photo-1555169062-013468b47731?auto=format&fit=crop&w=500&q=80" },
+            { id: 2, name: "Vẹt Ngực Hồng", price: 850000, desc: "Thông minh, khả năng tập nói cao", img: "https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "Sáo Nâu Thuần", price: 450000, desc: "Dạn người, hót nhiều giọng", img: "https://images.unsplash.com/photo-1551085254-e96b210db58a?auto=format&fit=crop&w=500&q=80" },
+            { id: 4, name: "Sơn Ca Bãi", price: 2500000, desc: "Hót thăng thiên đặc trưng", img: "https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?auto=format&fit=crop&w=500&q=80" },
+            { id: 5, name: "Khướu Bạc Má", price: 1800000, desc: "Hót múa cực hay, xòe đuôi đẹp", img: "https://images.unsplash.com/photo-1535856964a1e08e0b49c8e8c8c8c8c8?auto=format&fit=crop&w=500&q=80" },
+            { id: 6, name: "Họa Mi Chiến", price: 3200000, desc: "Mắt kẻ chỉ, giọng hót vang dội", img: "https://images.unsplash.com/photo-1528013770375-1eb7300b8270?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        let cart = [];
+
+        function formatPrice(price) {
+            return price.toLocaleString('vi-VN') + '₫';
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = products.map(p => `
+                <div class="bird-card bg-white rounded-2xl overflow-hidden">
+                    <img src="${p.img}" alt="${p.name}" class="w-full h-48 object-cover">
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-800">${p.name}</h3>
+                        <p class="text-gray-600 text-sm mt-1">${p.desc}</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-emerald-600 font-bold text-lg">${formatPrice(p.price)}</span>
+                            <button onclick="addToCart(${p.id})" class="btn-add text-white px-4 py-2 rounded-lg font-bold">+ Thêm</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(pid) {
+            const product = products.find(p => p.id === pid);
+            const existing = cart.find(c => c.id === pid);
+            if (existing) existing.qty++; else cart.push({...product, qty: 1});
+            updateCart();
+        }
+
+        function removeFromCart(pid) {
+            cart = cart.filter(c => c.id !== pid);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const totalPrice = document.getElementById('totalPrice');
+
+            cartCount.textContent = cart.reduce((s, c) => s + c.qty, 0);
+            const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+            totalPrice.textContent = formatPrice(total);
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="text-center text-gray-400 py-8">Giỏ hàng trống</div>';
+            } else {
+                cartItems.innerHTML = cart.map(c => `
+                    <div class="cart-item">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <p class="font-bold text-gray-800">${c.name}</p>
+                                <p class="text-emerald-600 font-bold">${formatPrice(c.price)}</p>
+                            </div>
+                            <button onclick="removeFromCart(${c.id})" class="text-red-500 font-bold hover:text-red-700">✕</button>
+                        </div>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="cart.find(x=>x.id==${c.id}).qty--; updateCart()" class="bg-gray-300 px-2 py-1 rounded">−</button>
+                            <span class="px-3 font-bold">${c.qty}</span>
+                            <button onclick="cart.find(x=>x.id==${c.id}).qty++; updateCart()" class="bg-gray-300 px-2 py-1 rounded">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('translate-x-full');
+        }
+
+        function goToCheckout() {
+            if (cart.length === 0) {
+                alert('Vui lòng thêm sản phẩm vào giỏ hàng!');
+                return;
+            }
+
+            let summary = '<div class="bg-white p-3 rounded-lg border mb-4"><strong>Chi tiết đơn hàng:</strong><br>';
+            cart.forEach(c => {
+                summary += `<div class="py-1">${c.name} × ${c.qty}: ${formatPrice(c.price * c.qty)}</div>`;
+            });
+            const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+            summary += `<div class="border-t pt-2 mt-2 font-bold text-emerald-600">Tổng cộng: ${formatPrice(total)}</div></div>`;
+
+            document.getElementById('googleFormSummary').innerHTML = summary;
+            document.getElementById('googleFormContainer').classList.remove('hidden');
+            document.getElementById('googleFormContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideGoogleForm() {
+            document.getElementById('googleFormContainer').classList.add('hidden');
+        }
+
+        renderProducts();
+        updateCart();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Chim - Cửa Hàng Chim Cảnh</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">Shop Chim</div>
+        <div class="tagline">Chim cảnh khỏe, dịch vụ chu đáo</div>
+      </div>
+
+      <div class="actions">
+        <div class="search-wrapper">
+          <input id="searchInput" type="search" placeholder="Tìm chim, loại, đặc điểm..." />
+        </div>
+        <button id="cartToggle" class="cart-button">
+          🛒 <span id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Shop Chim Cảnh</p>
+          <h1>Mua chim cảnh dễ dàng, đẹp mắt và an tâm.</h1>
+          <p>Chọn loài chim yêu thích, thêm vào giỏ và đặt hàng nhanh. Giao hàng tận nơi, hỗ trợ chăm sóc sau bán.</p>
+          <div class="hero-actions">
+            <a href="#products" class="button primary">Xem sản phẩm</a>
+            <a href="#contact" class="button secondary">Liên hệ ngay</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?auto=format&fit=crop&w=900&q=80" alt="Chim cảnh đẹp" />
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="stat-card">
+          <strong>100+</strong>
+          <span>Loài chim đa dạng</span>
+        </div>
+        <div class="stat-card">
+          <strong>4.9/5</strong>
+          <span>Đánh giá khách hàng</span>
+        </div>
+        <div class="stat-card">
+          <strong>Giao hàng</strong>
+          <span>Toàn quốc trong 48h</span>
+        </div>
+      </section>
+
+      <section class="product-section" id="products">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Sản phẩm nổi bật</p>
+            <h2>Chim cảnh chọn lọc</h2>
+          </div>
+          <div class="category-filters" id="categoryFilters"></div>
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+
+      <section class="features-section">
+        <div class="feature-card">
+          <h3>Cam kết chất lượng</h3>
+          <p>Chim khỏe, đã kiểm tra sức khỏe và tiêm phòng đầy đủ.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Hỗ trợ chăm sóc</h3>
+          <p>Tư vấn nuôi dưỡng miễn phí sau khi mua.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Thanh toán dễ dàng</h3>
+          <p>Thanh toán khi nhận hàng hoặc chuyển khoản.</p>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div>
+          <p class="eyebrow">Liên hệ</p>
+          <h2>Đặt hàng hoặc hỏi đáp</h2>
+          <p>Gọi ngay hotline hoặc gửi email để được tư vấn về loài chim phù hợp nhất.</p>
+        </div>
+        <div class="contact-cards">
+          <div class="contact-card">
+            <strong>Hotline</strong>
+            <p>0123 456 789</p>
+          </div>
+          <div class="contact-card">
+            <strong>Email</strong>
+            <p>contact@shopchim.vn</p>
+          </div>
+          <div class="contact-card">
+            <strong>Địa chỉ</strong>
+            <p>Hồ Chí Minh, Việt Nam</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 Shop Chim. Trang mẫu dễ dùng, chạy ngay khi mở.</p>
+    </footer>
+  </div>
+
+  <aside id="cartPanel" class="cart-panel hidden">
+    <div class="cart-header">
+      <h3>Giỏ hàng</h3>
+      <button id="closeCart" class="close-button">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-summary">
+      <div>Tổng cộng</div>
+      <div class="cart-total"><span id="cartTotal">0</span> đ</div>
+    </div>
+    <button id="checkoutBtn" class="button primary">Đặt hàng</button>
+  </aside>
+
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <button id="closeModal" class="close-button">✕</button>
+      <div class="modal-content">
+        <img id="modalImage" src="" alt="" />
+        <div class="modal-info">
+          <h3 id="modalTitle"></h3>
+          <p id="modalCategory"></p>
+          <p id="modalDescription"></p>
+          <p class="modal-price" id="modalPrice"></p>
+          <button id="modalAddBtn" class="button primary">Thêm vào giỏ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
